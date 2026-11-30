@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة إنجاز معاني كلمات القرآن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap">
+<style>
+/* VOICE: هادئ ووقور، رحلة تعلّم يومية
+   IDEA: دفتر رحلة على هيئة مصحف مخطوط، كل سورة محطة على درب ذهبي
+   PICTURE: درب متعرّج بـ114 محطة تضيء عند الإنجاز
+   COLOUR and TYPE: أخضر عميق، ذهبي، ورق أبيض، أحمر الكلمة القرآنية؛ خط النسخ
+   LAYOUT: درب الرحلة أعلى الصفحة، ثم فهرس السور، ثم صفحة كل محطة */
+:root{color-scheme:light dark;--bg:light-dark(#f6f3ea,#0d1f1a);--ink:light-dark(#17261f,#ece6d6);--muted:light-dark(#5d6b63,#a9b3aa);--green:#0f4d3c;--green2:light-dark(#e3eee8,#173a30);--gold:#c49a2c;--gold2:light-dark(#f3e6bf,#4a3c16);--red:#b3261e;--card:light-dark(#ffffff,#13291f);--line:light-dark(#e1dccd,#24433a);--paper:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 "Noto Naskh Arabic","Traditional Arabic",serif;overflow-x:clip}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:6px 14px}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(22px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.top{background:var(--green);color:#fdf8ea;position:relative;overflow:hidden}
+header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center}
+h1{font-size:clamp(30px,4.6vw,48px);line-height:1.25;margin:0 0 10px;text-wrap:balance;font-weight:700}
+.sub{margin:0 0 18px;color:#e6dcc0;font-size:16px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:8px 14px;min-width:110px}
+.stat b{display:block;font-size:26px;line-height:1.3;color:var(--gold)}
+.stat span{font-size:14px;color:#e6dcc0}
+.bar{height:10px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:99px;width:0;transition:width .6s}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#1d1606;font-weight:700}
+.btn-ghost{background:transparent;border-color:rgba(255,255,255,.35);color:#fdf8ea}
+.map{position:relative;aspect-ratio:10/7;width:100%}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .st{cursor:pointer}
+.legend{font-size:13px;color:#e6dcc0;margin-top:6px}
+h2{font-size:clamp(24px,3vw,32px);margin:0 0 6px;line-height:1.3}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.search{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:6px 14px;font-size:16px;width:min(320px,100%)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.sc{display:flex;gap:10px;align-items:center;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;min-height:64px;width:100%}
+.sc .no{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;background:var(--green2);color:var(--ink);position:relative}
+.sc .no svg{position:absolute;inset:-3px;width:44px;height:44px;transform:rotate(-90deg)}
+.sc.done .no{background:var(--gold);color:#1d1606}
+.sc .nm{font-weight:700;font-size:17px;line-height:1.3}
+.sc .mt{font-size:13px;color:var(--muted)}
+.badges{display:flex;flex-wrap:wrap;gap:10px}
+.bd{display:flex;align-items:center;gap:8px;border:1px dashed var(--line);border-radius:14px;padding:6px 12px;font-size:15px;color:var(--muted)}
+.bd svg{width:28px;height:28px}
+.bd.on{border-style:solid;border-color:var(--gold);color:var(--ink);background:var(--gold2)}
+/* surah view */
+.sv-head{background:var(--green);color:#fdf8ea}
+.sv-head .wrap{display:grid;gap:12px}
+.back{background:transparent;border-color:rgba(255,255,255,.35);color:#fdf8ea}
+.banner{display:none}
+.qw{font-size:30px;line-height:1.9;color:#7a1d14;display:flex;flex-wrap:wrap;gap:0 .32em;align-items:center}
+.qw .br,.qm .br{font-family:"Amiri Quran","Noto Naskh Arabic",serif;color:#0f4d3c;font-size:.8em}
+.amk{font-size:30px;line-height:1;color:#0f4d3c;flex:none}
+.qm{font-size:18px;line-height:1.9;color:#17261f}
+.qm .q{font-size:1.45em;color:#7a1d14;line-height:1}
+.it .word{display:flex;align-items:center;gap:8px}
+.card .face .qw{font-size:44px;justify-content:center}
+.card .ans .qm{font-size:21px;text-align:center}
+.opt .qm{font-size:18px}
+.res{display:grid;gap:8px;margin-top:12px}
+.res button{text-align:start;display:grid;gap:2px;background:var(--card)}
+.res small{color:var(--muted)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fdf8ea}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#1d1606;border-color:var(--gold);font-weight:700}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tools label{display:flex;gap:6px;align-items:center;font-size:15px}
+.tools select{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:4px 10px;font-size:16px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.chips button{flex:none;min-width:44px;padding:4px 10px;font-size:15px}
+.list{display:grid;gap:10px}
+.it{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) auto;gap:10px;align-items:center;background:var(--paper);color:#17261f;border:1px solid var(--line);border-radius:16px;padding:8px 10px}
+.it.ok{box-shadow:inset -5px 0 0 var(--gold)}
+.it .mean{position:relative;cursor:pointer}
+.hide .it:not(.show) .mean{color:transparent;text-shadow:0 0 12px rgba(23,38,31,.45)}
+.hide .it:not(.show) .mean .q{color:transparent}
+.hide .it:not(.show) .mean::after{content:"اضغط لكشف المعنى";position:absolute;inset:0;display:grid;place-items:center;font-size:14px;color:#0f4d3c;font-weight:700}
+.mk{width:44px;height:44px;padding:0;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #d8d0b8;color:#9aa39d}
+.it.ok .mk{background:var(--gold);border-color:var(--gold);color:#1d1606}
+.img{width:100%;background-repeat:no-repeat;background-color:#fff}
+.note{grid-column:1/-1;border-top:1px dashed #d8d0b8;padding-top:6px}
+.note small{color:#6b5a2a;font-size:13px}
+.card{max-width:640px;margin:0 auto;background:var(--paper);color:#17261f;border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 10px 30px rgba(15,77,60,.12)}
+.card .cnt{font-size:14px;color:#5d6b63;display:flex;justify-content:space-between}
+.card .face{min-height:120px;display:grid;place-items:center;padding:16px 0}
+.card .face .img{margin-inline:auto}
+.card .ans{border-top:1px dashed #d8d0b8;padding-top:12px;margin-top:4px}
+.card .acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
+.btn-green{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{background:#fff;border:2px solid #e1dccd;border-radius:14px;padding:8px;text-align:start}
+.opt.right{border-color:#2e8b57;background:#eef8f1}.opt.wrong{border-color:var(--red);background:#fbeeee}
+.empty{color:var(--muted);text-align:center;padding:24px}
+.toast{position:fixed;inset-inline:0;bottom:18px;margin:auto;width:min(92vw,440px);background:var(--green);color:#fff;border:2px solid var(--gold);border-radius:16px;padding:12px 16px;text-align:center;transform:translateY(160%);visibility:hidden;transition:transform .4s,visibility .4s;z-index:9}
+.toast.on{transform:none;visibility:visible}
+footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:14px}
+footer p{margin:4px 0}
+.credit{display:inline-flex;gap:8px;align-items:center;font-size:13px;opacity:.85}
+.credit a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.credit svg{width:13px;height:13px;fill:currentColor}
+.hidden{display:none!important}
+@media(max-width:760px){header.top .wrap{grid-template-columns:minmax(0,1fr)}.it{grid-template-columns:minmax(0,1fr) auto}.it .mean{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="home">
+<header class="top band"><div class="wrap">
+  <div>
+    <h1>رحلة إنجاز معاني كلمات القرآن</h1>
+    <p class="sub">معاني الكلمات من كتاب «كلمات القرآن» للشيخ فايز السريح، مرتّبة على السور وأرقام الآيات، محطةً بعد محطة.</p>
+    <div class="stats">
+      <div class="stat"><b id="stW">0</b><span>كلمة متقنة</span></div>
+      <div class="stat"><b id="stS">0</b><span>محطة مكتملة من ١١٤</span></div>
+      <div class="stat"><b id="stP">٠٪</b><span>نسبة الإنجاز</span></div>
+    </div>
+    <div class="bar"><i id="barAll"></i></div>
+    <div class="cta"><button class="btn-gold" id="goOn">متابعة الرحلة</button><button class="btn-ghost" id="goIdx">فهرس السور</button></div>
+  </div>
+  <div><div class="map" id="map"></div><div class="legend">كل نقطة محطة سورة؛ تتلوّن بالذهبي عند اكتمال إتقان كلماتها.</div></div>
+</div></header>
+<section class="band" id="idx"><div class="wrap">
+  <div class="row"><div><h2>فهرس السور</h2><div style="color:var(--muted);font-size:15px">اختيار السورة لبدء المحطة</div></div><input class="search" id="q" type="search" placeholder="بحث باسم السورة أو رقمها" aria-label="بحث في السور"></div>
+  <div class="grid" id="grid"></div>
+  <div style="margin-top:28px"><h2>البحث في المعاني</h2>
+  <input class="search" id="ms" type="search" placeholder="كلمة من المعنى، مثل: الجنة" aria-label="بحث في معاني الكلمات" style="width:min(460px,100%)">
+  <div class="res" id="msr"></div></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>أوسمة الرحلة</h2>
+  <div class="badges" id="badges"></div>
+</div></section>
+</div>
+
+<div id="sv" class="hidden">
+<header class="sv-head band"><div class="wrap">
+  <div class="row" style="margin:0"><button class="back" id="back">→ الفهرس</button><div id="svNav" style="display:flex;gap:6px"></div></div>
+  <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between">
+    <div><h2 id="svName" style="color:#fdf8ea"></h2><div id="svMeta" style="color:#e6dcc0;font-size:15px"></div></div>
+    <div class="banner" id="svBanner" style="flex:1 1 300px"></div>
+  </div>
+  <div class="bar"><i id="svBar"></i></div>
+  <div class="tabs" role="group" aria-label="طريقة المذاكرة">
+    <button data-m="list" aria-pressed="true">عرض الكلمات</button>
+    <button data-m="cards" aria-pressed="false">البطاقات</button>
+    <button data-m="quiz" aria-pressed="false">اختبار ذاتي</button>
+  </div>
+</div></header>
+<section class="band"><div class="wrap" id="svBody"></div></section>
+</div>
+
+<footer class="band">
+  <p>المحتوى مقتصر على الكلمات ومعانيها من كتاب «كلمات القرآن» للشيخ فايز السريح، والكلمات القرآنية بخط مصحف المدينة كما في الكتاب.</p>
+  <p class="credit">تصميم
+    <a href="https://x.com/AishahAlbeheri" aria-label="حساب إكس"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.9L18.9 2zm-1.1 18h1.7L6.3 3.9H4.5L17.8 20z"/></svg>@AishahAlbeheri</a>
+    <a href="mailto:Aishahalbeheri2@gmail.com" aria-label="مراسلة بالبريد الإلكتروني"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.2V17h16V7.2l-8 5.3-8-5.3zM5.4 7l6.6 4.4L18.6 7H5.4z"/></svg></a>
+  </p>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const AR='٠١٢٣٤٥٦٧٨٩';
+const ar=n=>String(n).replace(/\d/g,d=>AR[d]);
+const $=id=>document.getElementById(id);
+let D=null, S=[], E=[], bySurah=[];
+let done=new Set();
+const KEY='kq-sarih-v1';
+try{const r=JSON.parse(localStorage.getItem(KEY)||'{}');(r.d||[]).forEach(i=>done.add(i));var last=r.l||1}catch(e){var last=1}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({d:[...done],l:last}))}catch(e){}};
+/* rendering text */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const loadedG=new Set();function needG(g){if(loadedG.has(g))return;loadedG.add(g);const l=document.createElement('link');l.rel='stylesheet';l.href=`g/g${g}.css`;document.head.appendChild(l)}
+function qspan(fi,ch){needG(D.fg[fi]);return `<span class="q" style="font-family:q${fi}">${esc(ch)}</span>`}
+function wordEl(e){const d=document.createElement('div');d.className='word';
+  d.innerHTML=`<span class="amk" style="font-family:q${e.k[0]}" aria-label="الآية ${ar(e.n)}">${esc(e.k[1])}</span><span class="qw"><span class="br">﴿</span>${e.w.map(([f,c])=>qspan(f,c)).join('')}<span class="br">﴾</span></span>`;return d}
+function wordOnly(e){const d=document.createElement('div');d.className='qw';d.innerHTML=`<span class="br">﴿</span>${e.w.map(([f,c])=>qspan(f,c)).join('')}<span class="br">﴾</span>`;return d}
+function meanHTML(e){return e.m.map(s=>s[0]==='t'?esc(s[1]):s[0]==='q'?qspan(s[1],s[2])+' ':s[0]==='b'?`<span class="br">${s[1]}</span>`:' ').join('')}
+function meanEl(e){const d=document.createElement('div');d.className='qm';d.innerHTML=meanHTML(e);return d}
+const strip=t=>t.replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+const plain=e=>strip(e.m.filter(s=>s[0]==='t').map(s=>s[1]).join(' '));
+
+/* progress */
+function sProg(s){const ids=bySurah[s];let k=0;ids.forEach(i=>{if(done.has(i))k++});return [k,ids.length]}
+function sDone(s){const [k,n]=sProg(s);return n>0&&k===n}
+function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
+function setDone(i,v){
+  const s=E[i].s;const was=sDone(s);
+  v?done.add(i):done.delete(i);save();
+  if(!was&&sDone(s))toast(`اكتمال محطة سورة ${S[s-1].name} — إنجاز مبارك`);
+}
+
+/* home */
+function ring(p){const c=2*Math.PI*19;return `<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="none" stroke="#c49a2c" stroke-width="3" stroke-dasharray="${c*p} ${c}" stroke-linecap="round"/></svg>`}
+function renderGrid(){
+  const q=$('q').value.trim();
+  $('grid').innerHTML=S.map((s,k)=>{const n=k+1;if(q&&!s.name.includes(q)&&String(n)!==q&&ar(n)!==q)return'';const [a,b]=sProg(n);const p=b?a/b:0;
+    return `<button class="sc${p===1?' done':''}" data-s="${n}"><span class="no">${p>0&&p<1?ring(p):''}${ar(n)}</span><span><span class="nm">${s.name}</span><br><span class="mt">${ar(b)} كلمة · آياتها ${ar(s.ayat)}${a?` · أُتقن ${ar(a)}`:''}</span></span></button>`}).join('')||'<p class="empty">لا توجد سورة بهذا الاسم.</p>';
+}
+function renderMap(){
+  const W=1000,H=700,rows=8,per=15;let pts=[];
+  for(let k=0;k<114;k++){const r=Math.floor(k/per),c=k%per;const t=c/(per-1);const x=940-(r%2?1-t:t)*880;const y=55+r*(590/(rows-1))+Math.sin(t*Math.PI)*14;pts.push([x,y])}
+  let d=`M${pts[0][0]} ${pts[0][1]}`;for(let k=1;k<pts.length;k++){const [x,y]=pts[k],[px,py]=pts[k-1];if(Math.floor(k/per)!==Math.floor((k-1)/per)){const cx=(x>500?990:10);d+=` C${cx} ${py} ${cx} ${y} ${x} ${y}`}else d+=` L${x} ${y}`}
+  const cur=Math.min(114,Math.max(1,last));
+  $('map').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="خريطة محطات الرحلة"><path d="${d}" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="16" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#c49a2c" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>${pts.map(([x,y],k)=>{const n=k+1,[a,b]=sProg(n),f=b?a/b:0;const fill=f===1?'#c49a2c':f>0?'#7fae96':'#1f6a54';return `<g class="st" data-s="${n}"><title>${S[k].name}</title><circle cx="${x}" cy="${y}" r="${n===cur?17:13}" fill="${fill}" stroke="${n===cur?'#fff':'rgba(255,255,255,.35)'}" stroke-width="${n===cur?3:1.5}"/>${n%10===0||n===1||n===114||n===cur?`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="700" fill="${f===1?'#1d1606':'#fff'}">${ar(n)}</text>`:''}</g>`}).join('')}</svg>`;
+}
+const MED='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 2h5l1 7-4 2zM22 2h-5l-1 7 4 2z" fill="#0f4d3c"/><circle cx="16" cy="20" r="9" fill="#c49a2c"/><path d="m16 15 1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#fff8e0"/></svg>';
+function renderHome(){
+  const nw=done.size,ns=S.filter((_,k)=>sDone(k+1)).length,p=E.length?nw/E.length:0;
+  $('stW').textContent=ar(nw);$('stS').textContent=ar(ns);$('stP').textContent=ar(Math.floor(p*100))+'٪';$('barAll').style.width=(p*100)+'%';
+  $('goOn').textContent=last>1||nw?`متابعة الرحلة: سورة ${S[last-1].name}`:'بدء الرحلة';
+  const B=[['إتمام أول محطة',ns>=1],['إتمام ١٠ محطات',ns>=10],['إتمام ٣٠ محطة',ns>=30],['إتمام ٦٠ محطة',ns>=60],['ختم الرحلة كاملة',ns>=114],['إتقان ١٠٠ كلمة',nw>=100],['إتقان ٥٠٠ كلمة',nw>=500],['إتقان ٢٠٠٠ كلمة',nw>=2000]];
+  $('badges').innerHTML=B.map(([t,on])=>`<div class="bd${on?' on':''}">${MED}<span>${t}</span></div>`).join('');
+  renderGrid();renderMap();
+}
+
+/* surah view */
+let cur=1,mode='list',hideM=false,from=0,cardI=0,cardOnly=false,cardOrder=[],quiz=null;
+function openSurah(n,m){cur=n;last=n;save();mode=m||'list';from=0;cardI=0;quiz=null;
+  $('home').classList.add('hidden');$('sv').classList.remove('hidden');
+  const s=S[n-1];$('svName').textContent=`${ar(n)} — سورة ${s.name}`;
+  
+  $('svNav').innerHTML=(n>1?`<button class="back" data-go="${n-1}">السابقة</button>`:'')+(n<114?`<button class="back" data-go="${n+1}">التالية</button>`:'');
+  if(location.hash!=='#s'+n)history.replaceState(null,'','#s'+n);
+  renderSv();window.scrollTo(0,0);
+  if(pendingI!==null){const el=document.querySelector(`.it[data-i="${pendingI}"]`);pendingI=null;if(el){el.scrollIntoView({block:'center'});el.animate([{outline:'3px solid #c49a2c'},{outline:'3px solid transparent'}],{duration:2200})}}
+}
+function head(){const [a,b]=sProg(cur);$('svMeta').textContent=`${ar(b)} كلمة · أُتقن منها ${ar(a)}`;$('svBar').style.width=(b?a/b*100:0)+'%';document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.m===mode))}
+function renderSv(){head();const body=$('svBody');body.innerHTML='';({list:renderList,cards:renderCards,quiz:renderQuiz})[mode](body)}
+function ayaList(){return [...new Set(bySurah[cur].map(i=>E[i].n))].sort((a,b)=>a-b)}
+function renderList(body){
+  const t=document.createElement('div');t.className='tools';
+  t.innerHTML=`<label><input type="checkbox" id="hm" ${hideM?'checked':''}> إخفاء المعاني للمراجعة الذاتية</label><button id="allOk">إتقان الكل</button><button id="reset">إعادة المحطة</button>`;
+  body.appendChild(t);
+  const ch=document.createElement('div');ch.className='chips';ch.setAttribute('aria-label','أرقام الآيات');
+  ch.innerHTML=`<span style="flex:none;font-size:14px;color:var(--muted);align-self:center">أرقام الآيات:</span>`+ayaList().map(a=>`<button data-a="${a}">${ar(a)}</button>`).join('');
+  body.appendChild(ch);
+  const L=document.createElement('div');L.className='list'+(hideM?' hide':'');
+  bySurah[cur].forEach(i=>{const e=E[i];const it=document.createElement('div');it.className='it'+(done.has(i)?' ok':'');it.dataset.i=i;it.dataset.a=e.n;
+    const w=wordEl(e);const m=meanEl(e);m.classList.add('mean');
+    const b=document.createElement('button');b.className='mk';b.setAttribute('aria-label','تسجيل الإتقان');b.innerHTML='✓';
+    it.append(w,m,b);
+    L.appendChild(it)});
+  body.appendChild(L);
+  $('hm').onchange=ev=>{hideM=ev.target.checked;L.classList.toggle('hide',hideM);L.querySelectorAll('.show').forEach(x=>x.classList.remove('show'))};
+  $('allOk').onclick=()=>{bySurah[cur].forEach(i=>setDone(i,true));renderSv()};
+  $('reset').onclick=()=>{bySurah[cur].forEach(i=>done.delete(i));save();renderSv()};
+  ch.onclick=ev=>{const a=ev.target.dataset.a;if(!a)return;const el=L.querySelector(`[data-a="${a}"]`);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.animate([{outline:'3px solid #c49a2c'},{outline:'3px solid transparent'}],{duration:1600})}};
+  L.onclick=ev=>{const it=ev.target.closest('.it');if(!it)return;const i=+it.dataset.i;
+    if(ev.target.closest('.mk')){const v=!done.has(i);setDone(i,v);it.classList.toggle('ok',v);head();return}
+    if(ev.target.closest('.mean'))it.classList.toggle('show')};
+}
+function renderCards(body){
+  cardOrder=bySurah[cur].filter(i=>!cardOnly||!done.has(i));
+  const t=document.createElement('div');t.className='tools';
+  t.innerHTML=`<label><input type="checkbox" id="co" ${cardOnly?'checked':''}> عرض الكلمات غير المتقنة فقط</label><button id="shuf">خلط البطاقات</button>`;
+  body.appendChild(t);
+  $('co').onchange=ev=>{cardOnly=ev.target.checked;cardI=0;renderSv()};
+  $('shuf').onclick=()=>{for(let k=cardOrder.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[cardOrder[k],cardOrder[j]]=[cardOrder[j],cardOrder[k]]}cardI=0;drawCard()};
+  const box=document.createElement('div');box.id='cardBox';body.appendChild(box);drawCard();
+}
+function drawCard(){
+  const box=$('cardBox');box.innerHTML='';
+  if(!cardOrder.length){box.innerHTML='<div class="card"><p class="empty">اكتمل إتقان كلمات هذه المحطة. الانتقال إلى المحطة التالية متاح من الأعلى.</p></div>';return}
+  cardI=(cardI+cardOrder.length)%cardOrder.length;const i=cardOrder[cardI],e=E[i];
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<div class="cnt"><span>بطاقة ${ar(cardI+1)} من ${ar(cardOrder.length)}</span><span>${done.has(i)?'متقنة ✓':'قيد المراجعة'}</span></div><div class="face"></div><div class="ans hidden"></div><div class="acts"><button id="cPrev">السابقة</button><button class="btn-green" id="cShow">كشف المعنى</button><button id="cNext">التالية</button></div>`;
+  c.querySelector('.face').appendChild(wordOnly(e));
+  const an=c.querySelector('.ans');an.appendChild(meanEl(e));
+  box.appendChild(c);
+  c.querySelector('#cPrev').onclick=()=>{cardI--;drawCard()};
+  c.querySelector('#cNext').onclick=()=>{cardI++;drawCard()};
+  c.querySelector('#cShow').onclick=ev=>{an.classList.remove('hidden');ev.target.replaceWith(Object.assign(document.createElement('span'),{className:'acts',innerHTML:'<button class="btn-gold" id="cOk">إتقان</button><button id="cAgain">مراجعة لاحقًا</button>'}));
+    c.querySelector('#cOk').onclick=()=>{setDone(i,true);head();cardI++;drawCard()};
+    c.querySelector('#cAgain').onclick=()=>{setDone(i,false);head();cardI++;drawCard()}};
+}
+function pickOthers(i,k){
+  const pool=bySurah[cur].filter(j=>j!==i);let near=[];for(let d=1;near.length<12&&d<6;d++){[cur-d,cur+d].forEach(s=>{if(s>=1&&s<=114)near.push(...bySurah[s])})}
+  const src=pool.length>=k?pool:pool.concat(near);const out=[];
+  while(out.length<k&&src.length){const j=src.splice(Math.floor(Math.random()*src.length),1)[0];if(j!==i)out.push(j)}return out;
+}
+function renderQuiz(body){
+  if(!quiz){const ids=[...bySurah[cur]].sort(()=>Math.random()-.5).slice(0,10);quiz={ids,k:0,score:0,ans:false}}
+  const box=document.createElement('div');body.appendChild(box);
+  if(quiz.k>=quiz.ids.length){box.innerHTML=`<div class="card" style="text-align:center"><h2>نتيجة الاختبار: ${ar(quiz.score)} من ${ar(quiz.ids.length)}</h2><p>${quiz.score===quiz.ids.length?'إنجاز تام، أحسنتم.':'الإجابات الصحيحة سُجّلت ضمن الكلمات المتقنة؛ ومواصلة المراجعة تثبّت الباقي.'}</p><div class="acts"><button class="btn-green" id="qa">اختبار جديد</button><button id="ql">مراجعة الكلمات</button></div></div>`;
+    $('qa').onclick=()=>{quiz=null;renderSv()};$('ql').onclick=()=>{mode='list';renderSv()};return}
+  const i=quiz.ids[quiz.k];const opts=[i,...pickOthers(i,2)].sort(()=>Math.random()-.5);
+  const c=document.createElement('div');c.className='card';
+  c.innerHTML=`<div class="cnt"><span>سؤال ${ar(quiz.k+1)} من ${ar(quiz.ids.length)}</span><span>الدرجة: ${ar(quiz.score)}</span></div><p style="margin:8px 0 0;font-weight:700">اختيار المعنى الصحيح للكلمة:</p><div class="face"></div><div class="opts"></div><div class="acts"><button class="btn-green hidden" id="qn">السؤال التالي</button></div>`;
+  c.querySelector('.face').appendChild(wordOnly(E[i]));
+  const O=c.querySelector('.opts');
+  opts.forEach(j=>{const b=document.createElement('button');b.className='opt';b.dataset.j=j;b.appendChild(meanEl(E[j]));O.appendChild(b)});
+  O.onclick=ev=>{const b=ev.target.closest('.opt');if(!b||quiz.ans)return;quiz.ans=true;const j=+b.dataset.j;
+    O.querySelectorAll('.opt').forEach(x=>{if(+x.dataset.j===i)x.classList.add('right')});
+    if(j===i){quiz.score++;setDone(i,true);head()}else b.classList.add('wrong');
+    c.querySelector('#qn').classList.remove('hidden')};
+  c.querySelector('#qn').onclick=()=>{quiz.k++;quiz.ans=false;renderSv()};
+  box.appendChild(c);
+}
+
+/* routing */
+function route(){const m=/^#s(\d{1,3})$/.exec(location.hash);if(m&&+m[1]>=1&&+m[1]<=114){openSurah(+m[1],mode)}else{$('sv').classList.add('hidden');$('home').classList.remove('hidden');renderHome()}}
+document.addEventListener('click',ev=>{const s=ev.target.closest('[data-s]');if(s){location.hash='s'+s.dataset.s;return}
+  const g=ev.target.closest('[data-go]');if(g){location.hash='s'+g.dataset.go;return}
+  const t=ev.target.closest('.tabs button');if(t){mode=t.dataset.m;quiz=null;renderSv()}});
+$('back').onclick=()=>{location.hash='idx'};
+$('goOn').onclick=()=>{location.hash='s'+last};
+$('goIdx').onclick=()=>$('idx').scrollIntoView({behavior:'smooth'});
+$('q').oninput=renderGrid;
+let PL=null,pendingI=null;
+$('ms').oninput=()=>{const q=strip($('ms').value.trim());const box=$('msr');if(q.length<2){box.innerHTML='';return}
+  if(!PL)PL=E.map(plain);const hits=[];for(let i=0;i<E.length&&hits.length<40;i++)if(PL[i].includes(q))hits.push(i);
+  box.innerHTML=hits.length?hits.map(i=>`<button data-hit="${i}"><span class="qw" style="font-size:24px"><span class="br">﴿</span>${E[i].w.map(([f,c])=>qspan(f,c)).join('')}<span class="br">﴾</span></span><span class="qm">${meanHTML(E[i])}</span><small>سورة ${S[E[i].s-1].name} · الآية ${ar(E[i].n)}</small></button>`).join('')+(hits.length===40?'<small>تُعرض أول ٤٠ نتيجة؛ تضييق البحث يُظهر المزيد.</small>':''):'<p class="empty">لا توجد نتائج.</p>'};
+$('msr').onclick=ev=>{const b=ev.target.closest('[data-hit]');if(!b)return;pendingI=+b.dataset.hit;mode='list';hideM=false;location.hash='s'+E[pendingI].s};
+addEventListener('hashchange',()=>{route();if(location.hash==='#idx')$('idx').scrollIntoView()});
+
+fetch('data.json').then(r=>r.json()).then(j=>{D=j;S=j.surahs;E=j.e;bySurah=Array.from({length:115},()=>[]);E.forEach((e,i)=>bySurah[e.s].push(i));route()}).catch(()=>{$('grid').innerHTML='<p class="empty">تعذّر تحميل البيانات، يُرجى تحديث الصفحة.</p>'});
+}
+</script>
+</body>
+</html>
